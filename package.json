@@ -1,0 +1,14 @@
+{
+  "name": "vedoo",
+  "version": "0.0.1",
+  "description": "AI-powered specialist workflows for Claude Code",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/avadco/vedoo"
+  },
+  "dependencies": {
+    "playwright": "^1.58.2",
+    "diff": "^7.0.0"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "vedoo",
+  "version": "0.0.1",
+  "description": "AI-powered specialist workflows for Claude Code. Use for /vedoo:review, /vedoo:ship, /vedoo:qa, /vedoo:browse, /vedoo:investigate, /vedoo:retro, /vedoo:plan-eng-review, /vedoo:plan-design-review, /vedoo:plan-ceo-review, /vedoo:design-consultation, /vedoo:design-review, /vedoo:autoplan, /vedoo:document-release, /vedoo:codex, /vedoo:qa-only, or /vedoo:setup-browser-cookies.",
+  "author": {
+    "name": "avadco",
+    "url": "https://github.com/avadco"
+  },
+  "repository": "https://github.com/avadco/vedoo",
+  "license": "MIT",
+  "keywords": [
+    "code-review",
+    "qa-testing",
+    "shipping",
+    "browser-automation",
+    "debugging",
+    "design",
+    "retrospective",
+    "plan-review"
+  ]
+}

@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# vedoo-review-log — atomically log a review result
+# Usage: vedoo-review-log '{"skill":"...","timestamp":"...","status":"..."}'
+set -euo pipefail
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+eval "$("$SCRIPT_DIR/vedoo-slug" 2>/dev/null)"
+VEDOO_HOME="${VEDOO_HOME:-$HOME/.vedoo}"
+mkdir -p "$VEDOO_HOME/projects/$SLUG"
+echo "$1" >> "$VEDOO_HOME/projects/$SLUG/$BRANCH-reviews.jsonl"

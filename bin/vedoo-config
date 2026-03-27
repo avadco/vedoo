@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+# vedoo-config — read/write $HOME/.vedoo/config.yaml
+#
+# Usage:
+#   vedoo-config get <key>          — read a config value
+#   vedoo-config set <key> <value>  — write a config value
+#   vedoo-config list               — show all config
+#
+set -euo pipefail
+
+STATE_DIR="$HOME/.vedoo"
+CONFIG_FILE="$STATE_DIR/config.yaml"
+
+case "${1:-}" in
+  get)
+    KEY="${2:?Usage: vedoo-config get <key>}"
+    grep -E "^${KEY}:" "$CONFIG_FILE" 2>/dev/null | tail -1 | awk '{print $2}' | tr -d '[:space:]' || true
+    ;;
+  set)
+    KEY="${2:?Usage: vedoo-config set <key> <value>}"
+    VALUE="${3:?Usage: vedoo-config set <key> <value>}"
+    mkdir -p "$STATE_DIR"
+    if grep -qE "^${KEY}:" "$CONFIG_FILE" 2>/dev/null; then
+      sed -i '' "s/^${KEY}:.*/${KEY}: ${VALUE}/" "$CONFIG_FILE"
+    else
+      echo "${KEY}: ${VALUE}" >> "$CONFIG_FILE"
+    fi
+    ;;
+  list)
+    cat "$CONFIG_FILE" 2>/dev/null || true
+    ;;
+  *)
+    echo "Usage: vedoo-config {get|set|list} [key] [value]"
+    exit 1
+    ;;
+esac
